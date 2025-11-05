@@ -2838,7 +2838,7 @@
     },
     "g2o-moverse": {
       "baseline": "2020-02-07",
-      "port-version": 4
+      "port-version": 5
     },
     "g3log": {
       "baseline": "2.3",
