@@ -1,10 +1,10 @@
 {
   "name": "libsystemd",
-  "version": "254",
+  "version": "257.8",
   "port-version": 1,
   "description": "Libsystemd",
   "homepage": "https://github.com/systemd/systemd",
-  "license": "LGPL-2.1+",
+  "license": null,
   "supports": "linux",
   "dependencies": [
     {
@@ -16,6 +16,10 @@
     "libmount",
     "libxcrypt",
     "lz4",
+    {
+      "name": "vcpkg-get-python-packages",
+      "host": true
+    },
     {
       "name": "vcpkg-tool-meson",
       "host": true

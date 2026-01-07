@@ -1,8 +1,8 @@
 vcpkg_from_github(
   OUT_SOURCE_PATH SOURCE_PATH
   REPO KhronosGroup/OpenGL-Registry
-  REF 5bae8738b23d06968e7c3a41308568120943ae77
-  SHA512 3f8c58474627ded85d95f8a4d86329ec4f55b179eb2df393983462d42088e9496eef1a5980481f4b085e6ffb749cd5dd3b312a1e2b7b8189d9723a673ec65b0d
+  REF d38ff693f3e99ac5a61e3858de76c6c02976fa67
+  SHA512 25cbbf92ec40a4b82eb73e117056338ffccf0f69dc05429cad83a6583e057ec8a43ba1e39ac9c4761d0258554581acecc003dade6faa41f9c4f67b39543575e3
   HEAD_REF master
 )
 
@@ -19,12 +19,7 @@ file(COPY
   DESTINATION "${CURRENT_PACKAGES_DIR}/share/opengl"
 )
 
-# Using the Makefile because it is the smallest file with a complete copy of the license text
-file(
-  INSTALL "${SOURCE_PATH}/xml/Makefile"
-  DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}"
-  RENAME copyright
-)
+vcpkg_install_copyright(FILE_LIST "${CURRENT_PORT_DIR}/copyright")
 
 # pc layout from cygwin (consumed in xserver!)
 file(WRITE "${CURRENT_PACKAGES_DIR}/share/pkgconfig/khronos-opengl-registry.pc" [=[
@@ -33,5 +28,5 @@ datadir=${prefix}/share
 specdir=${datadir}/opengl
 Name: khronos-opengl-registry
 Description: Khronos OpenGL registry
-Version: git4594c03239fb76580bc5d5a13acb2a8f563f0158
+Version: git3530768138c5ba3dfbb2c43c830493f632f7ea33
 ]=])

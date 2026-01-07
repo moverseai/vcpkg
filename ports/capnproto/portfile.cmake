@@ -3,13 +3,18 @@ vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO capnproto/capnproto
-    REF v1.0.1
-    SHA512 189d8c483bded3889e903e3998d32d022b5a7bf45d519dc551dc9b2d7909a45a8816a09f4a817aa0fbb14c86c32b838a0c26457c2e89c33ec0eb93bbb93391c0
+    REF "v${VERSION}"
+    SHA512 1777379e2cd60231fc50f1c150a85b3bb4d2e2964bc00fac5c81f14cf3297b671b5080d195291a048362c5961ca6713b226f8637e13b89adf41989fd4e964892
     HEAD_REF master
     PATCHES
-        disable-C-20-co-routines.patch
         undef-KJ_USE_EPOLL-for-ANDROID_PLATFORM-23.patch
 )
+
+if(VCPKG_TARGET_IS_WINDOWS AND NOT VCPKG_TARGET_IS_MINGW)
+    # In ARM64 it fails without /bigobj
+    set(VCPKG_CXX_FLAGS "${VCPKG_CXX_FLAGS} /bigobj")
+    set(VCPKG_C_FLAGS "${VCPKG_C_FLAGS} /bigobj")
+endif()
 
 vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
