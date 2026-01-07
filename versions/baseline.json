@@ -8748,6 +8748,10 @@
       "baseline": "4.1.1",
       "port-version": 1
     },
+    "rxcpp-moverse": {
+      "baseline": "moverse-0.0.4",
+      "port-version": 4
+    },
     "rxqt": {
       "baseline": "d0b1535",
       "port-version": 1
